@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice Access</string>
+    <string name="accessibility_service_label">Voice Access</string>
+    <string name="accessibility_service_description">Voice control for your phone: understands spoken commands and taps, types and scrolls for you. It reads the text of buttons and fields on screen (never screenshots or photos) to know what can be pressed.</string>
+    <string name="status_enabled">Voice Access service: ON</string>
+    <string name="status_disabled">Voice Access service: OFF — tap the button below to enable it.</string>
+    <string name="enable_button">Open Accessibility settings</string>
+    <string name="how_it_works">How it works:\n1. Enable the service below.\n2. Speak a command (“open WhatsApp”, “tap Search”, “scroll down”).\n3. Voice Access taps and types for you, like a finger on the screen.\n\nDangerous actions (send, call, pay, delete, share location, change settings) always ask you first — they never run on their own.</string>
+</resources>

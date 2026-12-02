@@ -1,0 +1,18 @@
+{
+  "description": "Shared executor contract for voice-access: action set, decision mapping, safety gate. Platform-free, no dependencies.",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "main": "dist/src/index.js",
+  "name": "@voice-access/executor-core",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "types": "dist/src/index.d.ts",
+  "version": "0.1.0"
+}

@@ -1,0 +1,266 @@
+# Voice Access — 30 test scenarios for decision-core.
+# Each scenario is a System One decision (as Jev would return it) plus the
+# routing the deterministic router must produce. The test harness
+# (packages/decision-core/tests/decision-core.test.ts) runs all 30 with a
+# mock provider: no network, no Jev key, no phone needed.
+#
+# Fields: id, command (what the user said), intent, target, text,
+# confidence, risk, expected (execute | execute_with_confirmation |
+# ask_confirmation | escalate).
+scenarios:
+  # --- open_app: high confidence, low risk -> execute ---
+  - id: 01-open-whatsapp
+    command: "apri WhatsApp"
+    intent: open_app
+    target: WhatsApp
+    text: null
+    confidence: 0.97
+    risk: low
+    expected: execute
+  - id: 02-open-maps
+    command: "open Google Maps"
+    intent: open_app
+    target: Google Maps
+    text: null
+    confidence: 0.94
+    risk: low
+    expected: execute
+  - id: 03-open-boundary-090
+    command: "apri la fotocamera"
+    intent: open_app
+    target: Fotocamera
+    text: null
+    confidence: 0.90
+    risk: low
+    expected: execute
+
+  # --- click / select: mid confidence -> execute + confirmation ---
+  - id: 04-click-search
+    command: "premi il campo di ricerca"
+    intent: click
+    target: search box
+    text: null
+    confidence: 0.85
+    risk: low
+    expected: execute_with_confirmation
+  - id: 05-select-contact
+    command: "seleziona Mario Rossi"
+    intent: select
+    target: Mario Rossi
+    text: null
+    confidence: 0.78
+    risk: low
+    expected: execute_with_confirmation
+  - id: 06-click-boundary-070
+    command: "clicca il pulsante indietro"
+    intent: click
+    target: back button
+    text: null
+    confidence: 0.70
+    risk: low
+    expected: execute_with_confirmation
+
+  # --- write / dictate ---
+  - id: 07-write-message
+    command: "scrivi ciao come stai"
+    intent: write
+    target: null
+    text: "ciao come stai"
+    confidence: 0.96
+    risk: low
+    expected: execute
+  - id: 08-dictate-note
+    command: "detta compra il latte"
+    intent: dictate
+    target: null
+    text: "compra il latte"
+    confidence: 0.82
+    risk: low
+    expected: execute_with_confirmation
+
+  # --- scroll / undo: low risk, fast ---
+  - id: 09-scroll-down
+    command: "scorri giù"
+    intent: scroll
+    target: down
+    text: null
+    confidence: 0.95
+    risk: low
+    expected: execute
+  - id: 10-undo
+    command: "annulla"
+    intent: undo
+    target: null
+    text: null
+    confidence: 0.96
+    risk: low
+    expected: execute
+  - id: 11-scroll-up-mid
+    command: "scroll up"
+    intent: scroll
+    target: up
+    text: null
+    confidence: 0.71
+    risk: low
+    expected: execute_with_confirmation
+
+  # --- medium risk: never silent, even at high confidence ---
+  - id: 12-write-medium-risk
+    command: "scrivi alla banca"
+    intent: write
+    target: null
+    text: "vorrei informazioni sul mutuo"
+    confidence: 0.95
+    risk: medium
+    expected: execute_with_confirmation
+  - id: 13-click-medium-risk
+    command: "premi conferma ordine"
+    intent: click
+    target: confirm order
+    text: null
+    confidence: 0.88
+    risk: medium
+    expected: execute_with_confirmation
+
+  # --- high-risk actions: always ask first, even at 0.97 ---
+  - id: 14-send-message
+    command: "invia il messaggio a Mario"
+    intent: send
+    target: Mario Rossi
+    text: null
+    confidence: 0.97
+    risk: high
+    expected: ask_confirmation
+  - id: 15-call-mum
+    command: "chiama mamma"
+    intent: call
+    target: Mamma
+    text: null
+    confidence: 0.95
+    risk: high
+    expected: ask_confirmation
+  - id: 16-pay-bill
+    command: "paga la bolletta"
+    intent: pay
+    target: bolletta luce
+    text: null
+    confidence: 0.93
+    risk: high
+    expected: ask_confirmation
+  - id: 17-delete-photo
+    command: "elimina questa foto"
+    intent: delete
+    target: photo
+    text: null
+    confidence: 0.91
+    risk: high
+    expected: ask_confirmation
+  - id: 18-share-location
+    command: "condividi la mia posizione con Mario"
+    intent: share_location
+    target: Mario Rossi
+    text: null
+    confidence: 0.96
+    risk: high
+    expected: ask_confirmation
+  - id: 19-change-settings
+    command: "disattiva il wifi"
+    intent: change_settings
+    target: Wi-Fi
+    text: null
+    confidence: 0.94
+    risk: high
+    expected: ask_confirmation
+  # Safety override: Jev scored the risk "low", the intent still wins.
+  - id: 20-send-low-risk-score
+    command: "manda il messaggio"
+    intent: send
+    target: Mario Rossi
+    text: null
+    confidence: 0.98
+    risk: low
+    expected: ask_confirmation
+
+  # --- low confidence (< 0.70): escalate, never execute ---
+  - id: 21-unclear-open
+    command: "apri quella cosa"
+    intent: open_app
+    target: null
+    text: null
+    confidence: 0.55
+    risk: low
+    expected: escalate
+  - id: 22-unclear-write
+    command: "scrivi qualcosa"
+    intent: write
+    target: null
+    text: null
+    confidence: 0.62
+    risk: low
+    expected: escalate
+  - id: 23-unclear-send
+    command: "invia non so a chi"
+    intent: send
+    target: null
+    text: null
+    confidence: 0.60
+    risk: high
+    expected: escalate
+  - id: 24-unclear-boundary-069
+    command: "premi quello lì"
+    intent: click
+    target: null
+    text: null
+    confidence: 0.69
+    risk: low
+    expected: escalate
+  - id: 25-ask-clarification
+    command: "ehm cosa?"
+    intent: ask_clarification
+    target: null
+    text: null
+    confidence: 0.45
+    risk: low
+    expected: escalate
+
+  # --- mixed: realistic flows ---
+  - id: 26-open-then-write
+    command: "apri WhatsApp e scrivi a Mario che arrivo"
+    intent: write
+    target: Mario Rossi
+    text: "che arrivo"
+    confidence: 0.96
+    risk: low
+    expected: execute
+  - id: 27-dictate-email
+    command: "detta una email al dottore"
+    intent: dictate
+    target: null
+    text: "buongiorno dottore, vorrei un appuntamento"
+    confidence: 0.88
+    risk: medium
+    expected: execute_with_confirmation
+  - id: 28-select-ambiguous
+    command: "seleziona Anna"
+    intent: select
+    target: Anna
+    text: null
+    confidence: 0.65
+    risk: medium
+    expected: escalate
+  - id: 29-scroll-home
+    command: "torna alla home"
+    intent: open_app
+    target: Home
+    text: null
+    confidence: 0.92
+    risk: low
+    expected: execute
+  - id: 30-call-low-confidence
+    command: "chiama qualcuno"
+    intent: call
+    target: null
+    text: null
+    confidence: 0.50
+    risk: high
+    expected: escalate

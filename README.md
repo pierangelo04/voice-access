@@ -92,6 +92,10 @@ TYPESAFE_API_KEY=local   # local servers usually need no key; any non-empty valu
 
 See [`packages/decision-core/README.md`](packages/decision-core/README.md) for the full configuration table.
 
+### Testing on Modal (no Codiv)
+
+For testing without the Codiv hosted API, OpenJev runs on Modal GPUs — see [`modal/README.md`](modal/README.md). Full model on L4 (chosen, `openjev-latest`); light model on T4 (`laya-1.0`) kept only as a cheap fallback. Deploy with `modal deploy modal/app.py` after `modal setup`, then point `TYPESAFE_BASE_URL` at the Modal URL.
+
 ### Android prototype
 
 ```bash
@@ -134,6 +138,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) (coming soon).
 - [x] 30 test scenarios
 - [x] Android prototype — AccessibilityService, real touch via `dispatchGesture` (code-ready, **not yet compiled**: no Android SDK on the build VM)
 - [x] Desktop executors macOS + Windows — real mouse/keyboard, whole screen (code-ready, **not yet run on a real Mac/Windows machine**; 36 + 38 tests passing with mocked adapters)
+- [ ] Live test of OpenJev on Modal (full model `openjev-latest` on L4, `modal/`)
 - [ ] Live-device testing on Mac, Windows and Android
 - [ ] Pilot with 3–5 users with motor disabilities
 - [ ] Browser extension
